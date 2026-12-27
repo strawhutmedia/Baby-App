@@ -83,7 +83,15 @@ for (const f of FOODS) {
     description,
     about: f.name,
     url: `${SITE}/foods/${f.id}/`,
+    image: `${SITE}/og.png`,
     publisher: { '@type': 'Organization', name: 'First Bites', url: SITE },
+  }
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['First Bites', '/'], ['Food guide', '/foods/'], [f.name, `/foods/${f.id}/`]].map(([name, p], i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: SITE + p,
+    })),
   }
 
   const html = `${head(title, description, `/foods/${f.id}/`)}
@@ -106,7 +114,9 @@ ${f.allergen ? `<div class="card"><h2>Allergen note</h2><p>${esc(f.name)} counts
 ${appCTA}
 <h2 style="color:var(--ink)">More ${esc((cat?.label || 'foods').toLowerCase())}</h2>
 <ul class="grid">${related.map((r) => `<li><a href="/foods/${r.id}/">${r.emoji} ${esc(r.name)}</a></li>`).join('')}</ul>
+<p><a href="/foods/">See all 100 foods</a></p>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
 ${footer}`
 
   const dir = path.join(dist, 'foods', f.id)
