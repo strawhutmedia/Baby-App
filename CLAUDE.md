@@ -75,7 +75,9 @@ Railway server URL: `https://first-100-production-552d.up.railway.app` (baked in
   "Page with redirect" notice = expected/benign (http→https, www→apex, and
   `/foods/x`→`/foods/x/` variants). All internal links, canonicals and the sitemap
   already use `https://first100.baby/.../` with trailing slashes — nothing to fix.
-  Could still check indexing/impressions.
+  Dec 27: Google knew 1 of 102 pages: nothing Google could see on the homepage linked to
+  /foods/. The welcome screen now has a real link (keep it). Weekly Google check: Slate
+  repo `git show origin/status:seo-report.json`.
 - Fleet email-tagging audit for Podbooster/Slate/shows/sales was offered — needs
   their repos added to a session.
 - Ideas floated but not requested: analytics (privacy-friendly), "first 100 days"

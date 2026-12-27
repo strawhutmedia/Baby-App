@@ -463,6 +463,10 @@ function Onboarding({ onDone, canSignIn, onSignIn, onJoin, inviteCode }) {
                 <button className="link" onClick={() => switchMode('signin')}>Sign in</button>
               </p>
             )}
+            {/* A real link: Google finds the 100 food pages from here (12-27: it knew 1 page of 102). */}
+            <p className="small" style={{ marginTop: 14 }}>
+              <a className="link" href="/foods/">📖 Read the free guide to all 100 foods</a>
+            </p>
           </>
         )}
 
