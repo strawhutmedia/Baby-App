@@ -424,7 +424,7 @@ function Onboarding({ onDone, canSignIn, onSignIn, onJoin, inviteCode }) {
   }
 
   return (
-    <div className="onboard">
+    <main className="onboard">
       <div className="onboard-card page">
         <div className="onboard-logo">🥣</div>
         <h1>First Bites</h1>
@@ -556,7 +556,7 @@ function Onboarding({ onDone, canSignIn, onSignIn, onJoin, inviteCode }) {
           has eczema or an existing food allergy.
         </p>
       </div>
-    </div>
+    </main>
   )
 }
 
